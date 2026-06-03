@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --scrollbar-track: #FAF8F5;
+    --scrollbar-thumb: #D1C9BA;
+    --scrollbar-thumb-hover: #99BFDD;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-bgMain text-textPrimary font-sans antialiased;
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white border border-borderColor;
+  }
+  .glass-dark {
+    @apply bg-white border border-borderColor;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-brand-500
+           text-white font-medium text-sm shadow-sm hover:bg-brand-600 active:scale-[0.98]
+           transition-all duration-150 cursor-pointer select-none border border-brand-600;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg
+           bg-white border border-borderColor text-textPrimary font-medium text-sm shadow-sm
+           hover:bg-slate-50 hover:text-brand-600 active:scale-[0.98]
+           transition-all duration-150 cursor-pointer select-none;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg
+           bg-white border border-red-200 text-error font-medium text-sm shadow-sm
+           hover:bg-red-50 hover:border-red-300 active:scale-[0.98]
+           transition-all duration-150 cursor-pointer select-none;
+  }
+  .card {
+    @apply bg-cardBg border border-borderColor rounded-xl p-6 shadow-card hover:shadow-card-hover
+           transition-all duration-200;
+  }
+  .input-field {
+    @apply w-full px-3.5 py-2 rounded-lg bg-white border border-borderColor
+           text-textPrimary placeholder-textSecondary text-sm shadow-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500
+           transition-all duration-150;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-high   { @apply badge bg-red-50 text-error border border-red-100; }
+  .badge-medium { @apply badge bg-amber-50 text-warning border border-amber-100; }
+  .badge-low    { @apply badge bg-emerald-50 text-success border border-emerald-100; }
+  .skeleton {
+    @apply bg-gradient-to-r from-slate-100 via-slate-200/50 to-slate-100
+           bg-[length:200%_100%] animate-shimmer rounded-lg;
+  }
+  .tab-btn {
+    @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150
+           text-textSecondary hover:text-textPrimary hover:bg-slate-50;
+  }
+  .tab-btn-active {
+    @apply tab-btn text-brand-500 bg-white border border-borderColor shadow-sm;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium
+           text-textSecondary hover:text-textPrimary hover:bg-slate-100/50
+           transition-all duration-150 cursor-pointer;
+  }
+  .sidebar-link-active {
+    @apply sidebar-link text-brand-500 bg-white border border-borderColor shadow-sm;
+  }
+  .section-heading {
+    @apply text-base font-semibold font-display text-textPrimary mb-1;
+  }
+  .section-sub {
+    @apply text-xs text-textSecondary;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply text-textPrimary; /* Remove gradient text styling for clean enterprise typography */
+  }
+  .border-gradient {
+    @apply border-borderColor;
+  }
+  .glow-text {
+    text-shadow: none;
+  }
+  .texture-dots {
+    background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+}
+
+/* Page transition */
+.page-enter { opacity: 0; }
+.page-enter-active {
+  opacity: 1;
+  transition: opacity 150ms ease;
+}
